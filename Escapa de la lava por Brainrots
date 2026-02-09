@@ -1,0 +1,178 @@
+-- Escapa de la Lava por Brainrots 🔥
+repeat task.wait() until game:IsLoaded()
+
+local player = game:GetService("Players").LocalPlayer
+local char = player.Character or player.CharacterAdded:Wait()
+local humanoid = char:WaitForChild("Humanoid")
+local hrp = char:WaitForChild("HumanoidRootPart")
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- GUI principal
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "LavaHubBrainrots"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 240, 0, 400)
+frame.Position = UDim2.new(0, 20, 0, 20)
+frame.BackgroundColor3 = Color3.fromRGB(75, 0, 130)
+frame.BorderSizePixel = 3
+frame.BorderColor3 = Color3.fromRGB(138, 43, 226)
+frame.Active = true
+frame.Draggable = true
+frame.Parent = screenGui
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 50)
+title.Text = "🔥 Escapa de la Lava por Brainrots"
+title.TextColor3 = Color3.fromRGB(173, 216, 230)
+title.BackgroundTransparency = 1
+title.Font = Enum.Font.SourceSansBold
+title.TextScaled = true
+title.Parent = frame
+
+-- Notificación fosforescente
+local function notify(msg)
+    local label = Instance.new("TextLabel", screenGui)
+    label.Size = UDim2.new(0, 300, 0, 50)
+    label.Position = UDim2.new(0.5, -150, 0.2, 0)
+    label.BackgroundTransparency = 0.3
+    label.BackgroundColor3 = Color3.fromRGB(75, 0, 130)
+    label.Text = msg
+    label.TextColor3 = Color3.fromRGB(0, 255, 255)
+    label.Font = Enum.Font.SourceSansBold
+    label.TextScaled = true
+    task.spawn(function()
+        task.wait(2)
+        for i = 1, 20 do
+            label.TextTransparency = i * 0.05
+            label.BackgroundTransparency = 0.3 + (i * 0.05)
+            task.wait(0.05)
+        end
+        label:Destroy()
+    end)
+end
+
+-- Lava Immunity 🌋
+local immuneOn = false
+local btn1 = Instance.new("TextButton", frame)
+btn1.Size = UDim2.new(1, -20, 0, 40)
+btn1.Position = UDim2.new(0, 10, 0, 60)
+btn1.Text = "Lava Immunity 🌋 (OFF)"
+btn1.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+btn1.TextColor3 = Color3.fromRGB(255, 255, 255)
+btn1.Font = Enum.Font.SourceSansBold
+btn1.TextScaled = true
+
+btn1.MouseButton1Click:Connect(function()
+    immuneOn = not immuneOn
+    if immuneOn then
+        btn1.Text = "Lava Immunity 🌋 (ON)"
+        notify("🌋 Inmunidad contra la lava activada")
+        humanoid:GetPropertyChangedSignal("Health"):Connect(function()
+            if immuneOn and humanoid.Health < humanoid.MaxHealth then
+                humanoid.Health = humanoid.MaxHealth
+            end
+        end)
+    else
+        btn1.Text = "Lava Immunity 🌋 (OFF)"
+        notify("🌋 Inmunidad contra la lava desactivada")
+    end
+end)
+
+-- Infinity Jump 🦴
+local jumpOn = false
+local btn2 = Instance.new("TextButton", frame)
+btn2.Size = UDim2.new(1, -20, 0, 40)
+btn2.Position = UDim2.new(0, 10, 0, 110)
+btn2.Text = "Infinity Jump 🦴 (OFF)"
+btn2.BackgroundColor3 = Color3.fromRGB(255, 255, 0)
+btn2.TextColor3 = Color3.fromRGB(0, 0, 0)
+btn2.Font = Enum.Font.SourceSansBold
+btn2.TextScaled = true
+
+btn2.MouseButton1Click:Connect(function()
+    jumpOn = not jumpOn
+    if jumpOn then
+        btn2.Text = "Infinity Jump 🦴 (ON)"
+        notify("🦴 Infinity Jump activado")
+        game:GetService("UserInputService").JumpRequest:Connect(function()
+            if jumpOn and humanoid and humanoid.Parent then
+                humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+            end
+        end)
+    else
+        btn2.Text = "Infinity Jump 🦴 (OFF)"
+        notify("🦴 Infinity Jump desactivado")
+    end
+end)
+
+-- Boost Speed 💨
+local speedOn = false
+local btnBoost = Instance.new("TextButton", frame)
+btnBoost.Size = UDim2.new(1, -20, 0, 40)
+btnBoost.Position = UDim2.new(0, 10, 0, 160)
+btnBoost.Text = "Boost Speed 💨 (OFF)"
+btnBoost.BackgroundColor3 = Color3.fromRGB(0, 255, 128)
+btnBoost.TextColor3 = Color3.fromRGB(0, 0, 0)
+btnBoost.Font = Enum.Font.SourceSansBold
+btnBoost.TextScaled = true
+
+btnBoost.MouseButton1Click:Connect(function()
+    speedOn = not speedOn
+    if speedOn then
+        humanoid.WalkSpeed = 120 -- velocidad descarada
+        btnBoost.Text = "Boost Speed 💨 (ON)"
+        notify("💨 Boost Speed activado")
+    else
+        humanoid.WalkSpeed = 16 -- velocidad normal
+        btnBoost.Text = "Boost Speed 💨 (OFF)"
+        notify("💨 Boost Speed desactivado")
+    end
+end)
+
+-- Teleport Inicio ⬅️
+local btn3 = Instance.new("TextButton", frame)
+btn3.Size = UDim2.new(1, -20, 0, 40)
+btn3.Position = UDim2.new(0, 10, 0, 210)
+btn3.Text = "Teleport Inicio ⬅️"
+btn3.BackgroundColor3 = Color3.fromRGB(0, 128, 255)
+btn3.TextColor3 = Color3.fromRGB(255, 255, 255)
+btn3.Font = Enum.Font.SourceSansBold
+btn3.TextScaled = true
+
+btn3.MouseButton1Click:Connect(function()
+    notify("⬅️ Teleport al inicio")
+    hrp.CFrame = CFrame.new(0, 50, 0)
+end)
+
+-- Teleport Mitad 🌀
+local btn4 = Instance.new("TextButton", frame)
+btn4.Size = UDim2.new(1, -20, 0, 40)
+btn4.Position = UDim2.new(0, 10, 0, 260)
+btn4.Text = "Teleport Mitad 🌀"
+btn4.BackgroundColor3 = Color3.fromRGB(138, 43, 226)
+btn4.TextColor3 = Color3.fromRGB(255, 255, 255)
+btn4.Font = Enum.Font.SourceSansBold
+btn4.TextScaled = true
+
+btn4.MouseButton1Click:Connect(function()
+    notify("🌀 Teleport a la mitad del mapa")
+    hrp.CFrame = CFrame.new(-48, 29, -1026)
+end)
+
+-- Teleport Final 🏁
+local btn5 = Instance.new("TextButton", frame)
+btn5.Size = UDim2.new(1, -20, 0, 40)
+btn5.Position = UDim2.new(0, 10, 0, 310)
+btn5.Text = "Teleport Final 🏁"
+btn5.BackgroundColor3 = Color3.fromRGB(255, 105, 180)
+btn5.TextColor3 = Color3.fromRGB(0, 0, 0)
+btn5.Font = Enum.Font.SourceSansBold
+btn5.TextScaled = true
+
+btn5.MouseButton1Click:Connect(function()
+    notify("🏁 Teleport a la zona final")
+    hrp.CFrame = CFrame.new(11, 382, -3251)
+end)
